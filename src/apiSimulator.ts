@@ -24,8 +24,8 @@ export const fetchProductCatalog = (): Promise<Product[]> => {
       const chance = Math.random();
       if (chance < 0.7) {
         resolve([
-          { id: 1, name: "Laptop", price: 1200 },
-          { id: 2, name: "Headphones", price: 200 },
+          { id: 1, name: "Mini pc", price: 1200 },
+          { id: 2, name: "2TB SSD", price: 450 },
         ]);
       } else if (chance < 0.85) {
         reject(new NetworkError("Failed to fetch product catalog: Network timeout"));
@@ -60,8 +60,8 @@ export const fetchSalesReport = (): Promise<SalesReport> => {
       const chance = Math.random();
       if (chance < 0.7) {
         resolve({
-          totalSales: 48000,
-          unitsSold: 120,
+          totalSales: 1000000,
+          unitsSold: 2500,
           averagePrice: 400,
         });
       } else if (chance < 0.85) {
@@ -69,6 +69,6 @@ export const fetchSalesReport = (): Promise<SalesReport> => {
       } else {
         reject(new DataError("Failed to fetch sales report: Missing totalSales field"));
       }
-    }, 1500);
+    }, 2000);
   });
 };
